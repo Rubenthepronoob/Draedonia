@@ -1,5 +1,26 @@
-#playmap {
+html,
+body {
+    margin: 0;
+}
+
+#game-world {
+    position: relative;
     width: 300vh;
     height: 300vh;
-    zoom: 1;
+}
+
+#playmap {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+#dungeon {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 32vh;
+    height: 15vh;
+    transform: translate(-50%, -50%);
+    z-index: 1;
 }

@@ -11,7 +11,10 @@ session_start();
     <title>Draedonia</title>
 </head>
 <body>
-<img src="../images/pixil-frame-0.png" id="playmap" alt="playmap">
+<div id="game-world">
+    <img src="../images/pixil-frame-0.png" id="playmap" alt="playmap">
+    <img src="../images/pixil-frame-0(1).png" id="dungeon" alt="dungeon">
+</div>
 <script src="game.js"></script>
 <script src="../JS/prevention.js"></script>
 </body>
