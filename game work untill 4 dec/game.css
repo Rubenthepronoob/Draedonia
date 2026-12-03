@@ -18,6 +18,8 @@ html::-webkit-scrollbar {
     position: relative;
     width: 100vw;
     height: 100vh;
+    overflow: scroll;
+    scrollbar-width: none;
 }
 
 #playmap {
@@ -28,12 +30,161 @@ html::-webkit-scrollbar {
     z-index: 0;
 }
 
-#dungeon {
+#dungeon-entry {
     position: absolute;
-    width: 32px;
     top: 350px;
     left: 350px;
-    height: 15px;
     transform: translate(-50%, -50%);
     z-index: 1;
+    padding: 8px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+#dungeon-entry:focus-visible,
+.return-button:focus-visible,
+.answer-button:focus-visible,
+.continue-button:focus-visible {
+    outline: 3px solid #ffe29a;
+    outline-offset: 3px;
+}
+
+#dungeon {
+    display: block;
+    width: 32px;
+    height: 15px;
+}
+
+#dungeon-interior[hidden] {
+    display: none;
+}
+
+#dungeon-interior {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    overflow-y: auto;
+    padding: 24px;
+    box-sizing: border-box;
+    background:
+        radial-gradient(ellipse at center, rgba(91, 56, 35, 0.45), rgba(11, 10, 20, 0.94)),
+        #17111d;
+    color: #f7e8c9;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.dungeon-panel {
+    width: min(680px, 100%);
+    padding: clamp(24px, 5vw, 48px);
+    box-sizing: border-box;
+    border: 3px solid #a87b4c;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #33251f, #1d1922 70%);
+    box-shadow: 0 0 0 7px rgba(16, 12, 16, 0.7), 0 18px 70px #000;
+}
+
+.dungeon-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid rgba(220, 184, 127, 0.35);
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    color: #e5bd75;
+    font: 700 0.75rem/1.2 Arial, sans-serif;
+    letter-spacing: 0.16em;
+}
+
+#dungeon-title {
+    margin: 0;
+    color: #fff0cf;
+    font-size: clamp(1.7rem, 5vw, 2.4rem);
+}
+
+.puzzle-progress {
+    margin: 10px 0 0;
+    color: #c8b7a0;
+    font: 0.95rem/1.4 Arial, sans-serif;
+}
+
+.return-button,
+.answer-button,
+.continue-button {
+    border: 1px solid #b88d5b;
+    border-radius: 6px;
+    padding: 10px 16px;
+    color: #fff0cf;
+    background: #493328;
+    font: 600 0.95rem/1.3 Arial, sans-serif;
+    cursor: pointer;
+}
+
+.return-button:hover,
+.answer-button:hover,
+.continue-button:hover {
+    background: #64452f;
+}
+
+.puzzle-area {
+    padding-top: 24px;
+}
+
+.puzzle-area h2 {
+    margin: 0 0 12px;
+    color: #e5bd75;
+    font-size: 1.5rem;
+}
+
+.puzzle-question {
+    margin: 0;
+    color: #f7e8c9;
+    font-size: 1.15rem;
+    line-height: 1.6;
+}
+
+.puzzle-answers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.answer-button:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.continue-button {
+    margin-top: 22px;
+    border-color: #e5bd75;
+    background: #76512f;
+}
+
+.puzzle-feedback {
+    min-height: 1.4em;
+    margin: 18px 0 0;
+    color: #e5bd75;
+    font: 1rem/1.4 Arial, sans-serif;
+}
+
+@media (max-width: 520px) {
+    #dungeon-interior {
+        padding: 14px;
+    }
+
+    .dungeon-header {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .return-button {
+        width: 100%;
+    }
 }
