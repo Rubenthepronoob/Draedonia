@@ -13,15 +13,18 @@ session_start();
 <body>
 <div id="game-world">
     <img src="../images/pixil-frame-0.png" id="playmap" alt="playmap">
-    <button id="dungeon-entry" type="button" aria-label="Enter the dungeon">
+    <button id="dungeon-entry" type="button" aria-label="Enter The Sunken Vault">
         <img src="../images/pixil-frame-0(1).png" id="dungeon" alt="">
+    </button>
+    <button id="dungeon-entry2" type="button" aria-label="Enter The Crystal Sanctum">
+        <img src="../images/pixil-frame-0(2).png" id="dungeon2" alt="">
     </button>
     <section id="dungeon-interior" role="dialog" aria-modal="true" aria-labelledby="dungeon-title" aria-hidden="true" hidden>
         <div class="dungeon-panel">
             <header class="dungeon-header">
                 <div>
-                    <p class="eyebrow">THE SUNKEN VAULT</p>
-                    <h1 id="dungeon-title">Dungeon Trials</h1>
+                    <p id="dungeon-label" class="eyebrow">DUNGEON 1</p>
+                    <h1 id="dungeon-title">The Sunken Vault</h1>
                     <p id="puzzle-progress" class="puzzle-progress"></p>
                 </div>
                 <button id="leave-dungeon" class="return-button" type="button">Return to world</button>

@@ -41,6 +41,17 @@ html::-webkit-scrollbar {
     background: transparent;
     cursor: pointer;
 }
+#dungeon-entry2 {
+    position: absolute;
+    top: 200px;
+    left: 600px;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    padding: 8px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
 
 #dungeon-entry:focus-visible,
 .return-button:focus-visible,
@@ -49,8 +60,20 @@ html::-webkit-scrollbar {
     outline: 3px solid #ffe29a;
     outline-offset: 3px;
 }
+#dungeon-entry2:focus-visible,
+.return-button:focus-visible,
+.answer-button:focus-visible,
+.continue-button:focus-visible {
+    outline: 3px solid #ffe29a;
+    outline-offset: 3px;
+}
 
 #dungeon {
+    display: block;
+    width: 32px;
+    height: 15px;
+}
+#dungeon2 {
     display: block;
     width: 32px;
     height: 15px;
