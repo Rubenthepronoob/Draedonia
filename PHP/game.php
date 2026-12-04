@@ -11,6 +11,10 @@ session_start();
     <title>Draedonia</title>
 </head>
 <body>
+    <nav id="nav">
+    <button onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.php'; }" type="button" id="navButton" class="backButton">Back</button>
+</nav>
+
 <div id="game-world">
     <img src="../images/pixil-frame-0.png" id="playmap" alt="playmap">
     <button id="dungeon-entry" type="button" aria-label="Enter The Sunken Vault">

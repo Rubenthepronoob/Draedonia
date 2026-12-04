@@ -14,6 +14,7 @@ session_start();
 <nav id="nav">
     <button onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.php'; }" type="button" id="navButton" class="backButton">Back</button>
     <button onclick="location.href='http:about.php'" type="button" id="navButton" class="aboutButton">About</button>
+    <button onclick="location.href='http:game.php'" type="button" id="navButton" class="gameButton">Game</button>
     <img src="../images/Draedonia_ The Fractured World Logo.png" id="logo" alt="Draedonia Logo" onclick="location.href='index.php'">
     <button type="button" id="navButton" class="loginButton">
     <?php

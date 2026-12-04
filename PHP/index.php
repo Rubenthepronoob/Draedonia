@@ -13,6 +13,7 @@ session_start();
 <body>
 <nav id="nav">
     <button onclick="location.href='http:about.php'" type="button" id="navButton" class="aboutButton">About</button>
+    <button onclick="location.href='http:game.php'" type="button" id="navButton" class="gameButton">Game</button>
     <img src="../images/Draedonia_ The Fractured World Logo.png" id="logo" alt="Draedonia Logo" onclick="location.href='index.php'">
     <button type="button" id="navButton" class="loginButton">
     <?php
