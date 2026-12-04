@@ -1,6 +1,7 @@
 (() => {
     const dungeonTitle = document.getElementById("dungeon-title");
     const dungeonLabel = document.getElementById("dungeon-label");
+    const backButton = document.getElementById("navButton");
     const dungeonInterior = document.getElementById("dungeon-interior");
     const dungeonTransition = document.getElementById("dungeon-transition");
     const dungeonZoomImage = document.getElementById("dungeon-zoom-image");
@@ -8,6 +9,11 @@
     const puzzleArea = document.getElementById("puzzle-area");
     const puzzleProgress = document.getElementById("puzzle-progress");
     const puzzleFeedback = document.getElementById("puzzle-feedback");
+
+    if (!dungeonInterior || !dungeonTransition || !leaveDungeon || !puzzleArea) {
+        return;
+    }
+
     const dungeons = [
         {
             entry: document.getElementById("dungeon-entry"),
@@ -58,6 +64,32 @@
                     question: "A farmer has 17 sheep. All but 9 run away. How many remain?",
                     answers: ["8", "9", "17"],
                     correctAnswer: "9"
+                }
+            ]
+        },
+        {
+            entry: document.getElementById("dungeon-entry3"),
+            image: "../images/pixil-frame-0(4).png",
+            label: "DUNGEON 3",
+            name: "The Ember Depths",
+            puzzles: [
+                {
+                    title: "The Molten River",
+                    question: "I flow from a volcano, glow while molten, and harden into stone. What am I?",
+                    answers: ["Lava", "Ash", "Steam"],
+                    correctAnswer: "Lava"
+                },
+                {
+                    title: "The Cracked Fissure",
+                    question: "The fissure doubles in length each hour. It is 3 meters long now. How long will it be in 3 hours?",
+                    answers: ["12 meters", "18 meters", "24 meters"],
+                    correctAnswer: "24 meters"
+                },
+                {
+                    title: "The Hungry Brazier",
+                    question: "Feed me and I grow; give me water and I disappear. What am I?",
+                    answers: ["A flame", "A stone", "A shadow"],
+                    correctAnswer: "A flame"
                 }
             ]
         }
@@ -141,6 +173,9 @@
         transitioning = true;
         activeDungeon = dungeon;
         currentPuzzle = 0;
+        if (backButton) {
+            backButton.hidden = true;
+        }
         dungeonZoomImage.src = dungeon.image;
         dungeonTransition.hidden = false;
         dungeonTransition.focus();
@@ -164,12 +199,15 @@
     }
 
     dungeons.forEach((dungeon) => {
-        dungeon.entry.addEventListener("click", () => enterDungeon(dungeon));
+        dungeon.entry?.addEventListener("click", () => enterDungeon(dungeon));
     });
 
     leaveDungeon.addEventListener("click", () => {
         dungeonInterior.hidden = true;
         dungeonInterior.setAttribute("aria-hidden", "true");
-        activeDungeon.entry.focus();
+        if (backButton) {
+            backButton.hidden = false;
+        }
+        activeDungeon?.entry?.focus();
     });
 })();

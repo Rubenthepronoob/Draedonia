@@ -14,6 +14,37 @@ html::-webkit-scrollbar {
     display: none;
 }
 
+#nav {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 4;
+    display: flex;
+    width: fit-content;
+    height: auto;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+#navButton {
+    width: auto;
+    height: auto;
+    padding: 10px 15px;
+    border: 1px solid #fff;
+    border-radius: 5px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.65);
+    font: 16px Georgia, "Times New Roman", serif;
+    cursor: pointer;
+}
+
+#navButton:hover {
+    background: rgba(95, 210, 255, 0.22);
+}
+
 #game-world {
     position: relative;
     width: 100vw;
@@ -52,24 +83,30 @@ html::-webkit-scrollbar {
     background: transparent;
     cursor: pointer;
 }
+#dungeon-entry3 {
+    position: absolute;
+    top: 625px;
+    left: 300px;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    padding: 8px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
 
 #dungeon-entry:focus-visible,
-.return-button:focus-visible,
-.answer-button:focus-visible,
-.continue-button:focus-visible {
-    outline: 3px solid #ffe29a;
-    outline-offset: 3px;
-}
 #dungeon-entry2:focus-visible,
+#dungeon-entry3:focus-visible,
 .return-button:focus-visible,
 .answer-button:focus-visible,
 .continue-button:focus-visible {
     outline: 3px solid #ffe29a;
     outline-offset: 3px;
 }
-
 #dungeon,
-#dungeon2 {
+#dungeon2,
+#dungeon3 {
     display: block;
     width: 28px;
     height: auto;

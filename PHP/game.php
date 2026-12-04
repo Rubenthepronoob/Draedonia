@@ -12,17 +12,22 @@ session_start();
 </head>
 <body>
     <nav id="nav">
-    <button onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.php'; }" type="button" id="navButton" class="backButton">Back</button>
-</nav>
+        <button onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.php'; }" type="button" id="navButton" class="backButton">Back</button>
+    </nav>
 
 <div id="game-world">
-    <img src="../images/pixil-frame-0.png" id="playmap" alt="playmap">
-    <button id="dungeon-entry" type="button" aria-label="Enter The Sunken Vault">
-        <img src="../images/target(1).png" id="dungeon" alt="">
-    </button>
-    <button id="dungeon-entry2" type="button" aria-label="Enter The Crystal Sanctum">
-        <img src="../images/target(1).png" id="dungeon2" alt="">
-    </button>
+    <div id="map-container">
+        <img src="../images/pixil-frame-0.png" id="playmap" alt="playmap">
+        <button id="dungeon-entry" type="button" aria-label="Enter The Sunken Vault">
+            <img src="../images/target(1).png" id="dungeon" alt="">
+        </button>
+        <button id="dungeon-entry2" type="button" aria-label="Enter The Crystal Sanctum">
+            <img src="../images/target(1).png" id="dungeon2" alt="">
+        </button>
+        <button id="dungeon-entry3" type="button" aria-label="Enter The Obsidian Depths">
+            <img src="../images/target(1).png" id="dungeon3" alt="">
+        </button>
+    </div>
     <div id="dungeon-transition" class="dungeon-transition" role="status" aria-live="polite" tabindex="-1" hidden>
         <img id="dungeon-zoom-image" src="" alt="">
         <p>Entering dungeon...</p>
