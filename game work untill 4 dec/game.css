@@ -68,15 +68,63 @@ html::-webkit-scrollbar {
     outline-offset: 3px;
 }
 
-#dungeon {
-    display: block;
-    width: 32px;
-    height: 15px;
-}
+#dungeon,
 #dungeon2 {
     display: block;
+    width: 28px;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+.dungeon-transition[hidden] {
+    display: none;
+}
+
+.dungeon-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #000;
+    color: #fff0cf;
+    font: 600 1.1rem/1.4 Arial, sans-serif;
+    transition: opacity 700ms ease;
+}
+
+.dungeon-transition.is-exiting {
+    opacity: 0;
+}
+
+.dungeon-transition img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
     width: 32px;
-    height: 15px;
+    height: auto;
+    image-rendering: pixelated;
+    transform: translate(-50%, -50%);
+    animation: dungeon-zoom-in 3s ease-in forwards;
+}
+
+.dungeon-transition p {
+    position: absolute;
+    bottom: 8vh;
+    margin: 0;
+    animation: dungeon-zoom-fade 3s ease-out forwards;
+}
+
+@keyframes dungeon-zoom-in {
+    to {
+        width: max(800vw, 1600vh);
+    }
+}
+
+@keyframes dungeon-zoom-fade {
+    to {
+        opacity: 0;
+    }
 }
 
 #dungeon-interior[hidden] {

@@ -2,6 +2,8 @@
     const dungeonTitle = document.getElementById("dungeon-title");
     const dungeonLabel = document.getElementById("dungeon-label");
     const dungeonInterior = document.getElementById("dungeon-interior");
+    const dungeonTransition = document.getElementById("dungeon-transition");
+    const dungeonZoomImage = document.getElementById("dungeon-zoom-image");
     const leaveDungeon = document.getElementById("leave-dungeon");
     const puzzleArea = document.getElementById("puzzle-area");
     const puzzleProgress = document.getElementById("puzzle-progress");
@@ -9,6 +11,7 @@
     const dungeons = [
         {
             entry: document.getElementById("dungeon-entry"),
+            image: "../images/pixil-frame-0(1).png",
             label: "DUNGEON 1",
             name: "The Sunken Vault",
             puzzles: [
@@ -34,6 +37,7 @@
         },
         {
             entry: document.getElementById("dungeon-entry2"),
+            image: "../images/pixil-frame-0(2).png",
             label: "DUNGEON 2",
             name: "The Crystal Sanctum",
             puzzles: [
@@ -60,6 +64,7 @@
     ];
     let activeDungeon;
     let currentPuzzle = 0;
+    let transitioning = false;
 
     function showPuzzle() {
         const puzzle = activeDungeon.puzzles[currentPuzzle];
@@ -129,13 +134,33 @@
     }
 
     function enterDungeon(dungeon) {
+        if (transitioning) {
+            return;
+        }
+
+        transitioning = true;
         activeDungeon = dungeon;
         currentPuzzle = 0;
-        dungeonTitle.textContent = dungeon.name;
-        dungeonLabel.textContent = dungeon.label;
-        dungeonInterior.hidden = false;
-        dungeonInterior.setAttribute("aria-hidden", "false");
-        showPuzzle();
+        dungeonZoomImage.src = dungeon.image;
+        dungeonTransition.hidden = false;
+        dungeonTransition.focus();
+
+        window.setTimeout(() => {
+            dungeonTitle.textContent = dungeon.name;
+            dungeonLabel.textContent = dungeon.label;
+            dungeonInterior.hidden = false;
+            dungeonInterior.setAttribute("aria-hidden", "false");
+            showPuzzle();
+            dungeonTransition.focus();
+            dungeonTransition.classList.add("is-exiting");
+
+            window.setTimeout(() => {
+                dungeonTransition.hidden = true;
+                dungeonTransition.classList.remove("is-exiting");
+                transitioning = false;
+                puzzleArea.querySelector("button").focus();
+            }, 700);
+        }, 3500);
     }
 
     dungeons.forEach((dungeon) => {
