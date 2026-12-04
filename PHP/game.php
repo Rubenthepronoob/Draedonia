@@ -7,7 +7,7 @@ session_start();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" sizes="32x32" href="../images/Shattered Purple Crystal Portal Emblem.png">
-    <link rel="stylesheet" href="game.css">
+    <link rel="stylesheet" href="../CSS/game.css">
     <title>Draedonia</title>
 </head>
 <body>
@@ -38,7 +38,7 @@ session_start();
         </div>
     </section>
 </div>
-<script src="game.js"></script>
+<script src="../JS/game.js"></script>
 <script src="../JS/prevention.js"></script>
 </body>
 </html>
