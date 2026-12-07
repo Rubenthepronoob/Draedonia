@@ -13,10 +13,10 @@ session_start();
 <body>
 <nav id="nav">
     <button onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.php'; }" type="button" id="navButton" class="backButton">Back</button>
-    <button onclick="location.href='http:about.php'" type="button" id="navButton" class="aboutButton">About</button>
-    <button onclick="location.href='http:game.php'" type="button" id="navButton" class="gameButton">Game</button>
+    <button onclick="location.href='http:about.php'" type="button" id="navButton" class="aboutButton navbuttons">About</button>
+    <button onclick="location.href='http:game.php'" type="button" id="navButton" class="gameButton navbuttons">Game</button>
     <img src="../images/Draedonia_ The Fractured World Logo.png" id="logo" alt="Draedonia Logo" onclick="location.href='index.php'">
-    <button type="button" id="navButton" class="loginButton">
+    <button type="button" id="navButton" class="loginButton navbuttons">
     <?php
     if (!empty($_SESSION['login']) && isset($_SESSION['username'])) {
         echo $_SESSION['username'];
@@ -27,7 +27,7 @@ session_start();
     <div id="account">
     <?php
     if (!empty($_SESSION['login']) && isset($_SESSION['username'])) {
-        echo '<hr>' . $_SESSION['username'] . '<br><br><a href="account.php">My Account</a><br><br><a href="logout.php">Logout</a><br><hr><style>.loginButton:hover #account{height: 128px;}</style>';
+        echo '<hr>' . $_SESSION['username'] . '<br><br><a href="account.php">My Account</a><br><br><a href="logout.php">Logout</a><br><hr>';
         echo '';
     } else {
         echo '<hr><a href="http:login.php">Login</a><hr><style>.loginButton:hover #account{height: 54px;}</style>';

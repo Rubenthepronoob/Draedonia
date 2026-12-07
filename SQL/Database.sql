@@ -4,6 +4,7 @@ SET time_zone = "+00:00";
 CREATE TABLE IF NOT EXISTS `accounts` (
   `user_ID` int(9) NOT NULL AUTO_INCREMENT,
   `username` varchar(15) NOT NULL,
+  `email` varchar(254) NOT NULL,
   `password` varchar(255) NOT NULL,
   `date` datetime(6) NOT NULL DEFAULT current_timestamp(6),
   PRIMARY KEY (`user_ID`)

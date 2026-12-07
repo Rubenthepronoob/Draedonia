@@ -12,10 +12,10 @@ session_start();
 </head>
 <body>
 <nav id="nav">
-    <button onclick="location.href='http:about.php'" type="button" id="navButton" class="aboutButton">About</button>
-    <button onclick="location.href='http:game.php'" type="button" id="navButton" class="gameButton">Game</button>
+    <button onclick="location.href='http:about.php'" type="button" id="navButton" class="aboutButton navbuttons">About</button>
+    <button onclick="location.href='http:game.php'" type="button" id="navButton" class="gameButton navbuttons">Game</button>
     <img src="../images/Draedonia_ The Fractured World Logo.png" id="logo" alt="Draedonia Logo" onclick="location.href='index.php'">
-    <button type="button" id="navButton" class="loginButton">
+    <button type="button" id="navButton" class="loginButton navbuttons">
     <?php
     if (!empty($_SESSION['login']) && isset($_SESSION['username'])) {
         echo $_SESSION['username'];

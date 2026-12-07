@@ -3,8 +3,8 @@
   --ink: #22243a;
   --muted: #77798b;
   --line: #e9e9f0;
-  --purple: #6c55d9;
-  --purple-dark: #5540bd;
+  --purple: black;
+  --purple-dark: rgb(50, 0, 50);
   --surface: #fff;
   interpolate-size: allow-keywords;
 }
@@ -16,22 +16,20 @@ body {
   padding: 0;
 }
 
-div.container {
-  max-width: 30vw;
-  margin: 40px auto;
+.container {
   background: white;
   padding: 24px;
   border-radius: 10px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
+div.container {
+  max-width: 30vw;
+  margin: 40px auto;
+}
+
 main.container {
-  max-width: auto;
   margin: 40px 60px;
-  background: white;
-  padding: 24px;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
 h2 {
@@ -92,7 +90,6 @@ form {
   font-family: fangsong;
   background: none;
   color: white;
-  border: none;
   border: white 1px solid;
   border-radius: 5px;
   padding: 10px 15px;
@@ -104,7 +101,6 @@ form {
 }
 
 #account {
-  display: hidden;
   position: absolute;
   top: 74px;
   margin-left: auto;
@@ -133,130 +129,47 @@ input {
   box-sizing: border-box;
 }
 
-.loginButton {
-  background: #2d6cdf;
-  color: white;
+.navbuttons {
+  background: black;
   border: none;
   padding: 10px 15px;
-  margin-left: auto;
-  margin-right: 10px;
   cursor: pointer;
   border-radius: 5px;
+  color: white;
+}
+
+.loginButton {
+  margin-left: auto;
+  margin-right: 10px;
 }
 
 .loginButton:hover #account {
   border: 1px solid #ccc;
   display: block;
   width: 200px;
+  height: 128px;
 }
 
 .aboutButton {
-  background: #2d6cdf;
-  color: white;
-  border: none;
-  padding: 10px 15px;
   margin-right: auto;
   margin-left: 10px;
-  cursor: pointer;
-  border-radius: 5px;
-}
-
-.registerbutton {
-  background: black;
-  color: white;
-  border: none;
-  padding: 10px 15px;
-  cursor: pointer;
-  border-radius: 5px;
 }
 
 /* Feedback and account state */
-.message {
-  background: #eef6ff;
-  border: 1px solid #cfe2ff;
-  padding: 10px;
-  margin-bottom: 16px;
-  border-radius: 5px;
-}
-
-.welcome {
-  background: #eafaf1;
-  border: 1px solid #b9e7c8;
-  padding: 12px;
-  border-radius: 5px;
-  margin-bottom: 16px;
-}
-
 .logout {
   text-decoration: none;
   color: #b42318;
   font-weight: bold;
 }
-
-/* Utility classes */
-.hide {
-  display: none;
-}
-
-ul {
-  list-style-type: none;
-}
-
-/* Positioning helpers */
-.top {
-  margin-left: 8vw;
-  margin-top: 5.6vh;
-  transform: translate(-50%, -50%);
-}
-
-.middle {
-  margin-left: 50vw;
-  margin-top: 90vh;
-}
-
-.center {
-  margin-left: 10vw;
-  margin-top: 50vh;
-}
-
-/* Page backgrounds */
-.background-home {
-  background-image: url("../images/backgrounds/home.png");
-}
-
-.background-play {
-  background-image: url("../images/backgrounds/play.png");
-}
-
-.background-credits {
-  background-image: url("../images/backgrounds/credits.png");
-}
-
-.background-customize {
-  background-image: url("../images/backgrounds/customize.png");
-}
-
-.background-died {
-  background-image: url("../images/backgrounds/died.png");
-}
-
 /* Account settings page */
 body.account-page {
   color-scheme: light;
-  --ink: #22243a;
-  --muted: #77798b;
-  --line: #e9e9f0;
-  --purple: #6c55d9;
-  --purple-dark: #5540bd;
-  --surface: #fff;
   color: var(--ink);
   font-size: 16px;
   line-height: 1.5;
 }
 
-.account-page * {
-  box-sizing: border-box;
-}
+.account-page * { box-sizing: border-box; }
 
 .account-page a {
   color: inherit;
@@ -279,12 +192,18 @@ body.account-page {
   letter-spacing: -0.6px;
 }
 
-.account-page .brand span {
-  color: var(--purple);
+.account-page .brand span { color: var(--purple); }
+
+.account-page .top-link,
+.account-page .subtitle,
+.account-page .section-copy,
+.account-page .detail-label,
+.account-page .identity small,
+.account-page footer {
+  color: var(--muted);
 }
 
 .account-page .top-link {
-  color: var(--muted);
   font-size: 14px;
   font-weight: 600;
 }
@@ -294,13 +213,12 @@ body.account-page {
   margin: 48px auto;
 }
 
-.account-page .heading {
-  margin-bottom: 26px;
-}
+.account-page .heading { margin-bottom: 26px; }
 
-.account-page .subtitle {
+.account-page .subtitle,
+.account-page .section-copy,
+.account-page .section-title {
   margin: 0;
-  color: var(--muted);
 }
 
 .account-page .layout {
@@ -338,15 +256,13 @@ body.account-page {
   font-weight: 800;
 }
 
-.account-page .identity strong {
-  display: block;
+.account-page .identity strong,
+.account-page .identity small,
+.account-page .detail-value {
   overflow-wrap: anywhere;
 }
 
-.account-page .identity small {
-  color: var(--muted);
-  overflow-wrap: anywhere;
-}
+.account-page .identity strong { display: block; }
 
 .account-page .menu {
   display: grid;
@@ -367,18 +283,15 @@ body.account-page {
   background: #f0edff;
 }
 
-.account-page .content {
-  padding: 28px;
-}
+.account-page .content { padding: 28px; }
 
 .account-page .section-title {
-  margin: 0 0 4px;
+  margin-bottom: 4px;
   font-size: 20px;
 }
 
 .account-page .section-copy {
-  margin: 0 0 24px;
-  color: var(--muted);
+  margin-bottom: 24px;
   font-size: 14px;
 }
 
@@ -394,8 +307,8 @@ body.account-page {
   border-bottom: 1px solid var(--line);
 }
 
-.account-page .detail-label {
-  color: var(--muted);
+.account-page .detail-label,
+.account-page .section-copy {
   font-size: 14px;
 }
 
@@ -403,7 +316,6 @@ body.account-page {
   max-width: 60%;
   text-align: right;
   font-weight: 600;
-  overflow-wrap: anywhere;
 }
 
 .account-page .notice {
@@ -432,7 +344,6 @@ body.account-page {
 
 .account-page footer {
   padding: 8px 20px 30px;
-  color: var(--muted);
   text-align: center;
   font-size: 13px;
 }

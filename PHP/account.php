@@ -7,7 +7,7 @@ function escapeHtml($value): string
 }
 
 $user = $_SESSION['user'] ?? [];
-$name = $user['name'] ?? $_SESSION['name'] ?? 'Guest';
+$name = $user['name'] ?? $_SESSION['username'] ?? 'Guest';
 $email = $user['email'] ?? $_SESSION['email'] ?? '';
 $isSignedIn = $email !== '' || $name !== 'Guest';
 $initials = strtoupper(substr(trim($name), 0, 1));

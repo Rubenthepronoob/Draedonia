@@ -11,23 +11,47 @@ $password = PASSWORD;
 $dbname = DATABASE;
 
 try {
-    // First connect to MySQL without selecting a database
+    // Connect to MySQL without selecting a database
     $conn = new PDO(
         "mysql:host=$servername;charset=utf8mb4",
         $username,
         $password
     );
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    // Create database if it doesn't exist
-    $conn->exec("CREATE DATABASE IF NOT EXISTS `$dbname`");
-    // Select the database
-    $conn->exec("USE `$dbname`");
-    // Import SQL file
-    $sql = file_get_contents(__DIR__ . "../SQL/Database.sql");
-    if ($sql === false) {
-        throw new Exception("Could not find Database.sql");
+
+    // Check whether the database already exists
+    $checkDatabase = $conn->prepare(
+        'SELECT SCHEMA_NAME
+         FROM INFORMATION_SCHEMA.SCHEMATA
+         WHERE SCHEMA_NAME = :dbname'
+    );
+    $checkDatabase->execute(['dbname' => $dbname]);
+    $databaseExists = $checkDatabase->fetchColumn() !== false;
+
+    if (!$databaseExists) {
+        $conn->exec(
+            "CREATE DATABASE `$dbname` CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci"
+        );
     }
-    $conn->exec($sql);
+
+    $conn->exec("USE `$dbname`");
+
+    // Import the schema only when creating the database
+    if (!$databaseExists) {
+        $sqlPath = __DIR__ . "/../SQL/Database.sql";
+
+        if (!is_readable($sqlPath)) {
+            throw new Exception("Database.sql is missing or unreadable: $sqlPath");
+        }
+
+        $sql = file_get_contents($sqlPath);
+        if ($sql === false) {
+            throw new Exception("Could not read Database.sql");
+        }
+
+        $conn->exec($sql);
+    }
+
     return $conn;
 } catch (PDOException $e) {
     echo "Connection failed: " . $e->getMessage();
