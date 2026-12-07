@@ -19,7 +19,7 @@
             entry: document.getElementById("dungeon-entry"),
             image: "../images/pixil-frame-0(1).png",
             label: "DUNGEON 1",
-            name: "The Sunken Vault",
+            name: "The haunted vault",
             puzzles: [
                 {
                     title: "The Trail",

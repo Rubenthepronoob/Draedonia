@@ -18,13 +18,13 @@ session_start();
 <div id="game-world">
     <div id="map-container">
         <img src="../images/pixil-frame-0.png" id="playmap" alt="playmap">
-        <button id="dungeon-entry" type="button" aria-label="Enter The Sunken Vault">
+        <button id="dungeon-entry" class="dungeon" type="button" aria-label="Enter The Sunken Vault">
             <img src="../images/target(1).png" id="dungeon" alt="">
         </button>
-        <button id="dungeon-entry2" type="button" aria-label="Enter The Crystal Sanctum">
+        <button id="dungeon-entry2" class="dungeon" type="button" aria-label="Enter The Crystal Sanctum">
             <img src="../images/target(1).png" id="dungeon2" alt="">
         </button>
-        <button id="dungeon-entry3" type="button" aria-label="Enter The Obsidian Depths">
+        <button id="dungeon-entry3" class="dungeon" type="button" aria-label="Enter The Obsidian Depths">
             <img src="../images/target(1).png" id="dungeon3" alt="">
         </button>
     </div>

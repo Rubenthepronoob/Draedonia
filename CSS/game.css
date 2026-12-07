@@ -54,45 +54,32 @@ html::-webkit-scrollbar {
 }
 
 #playmap {
-    width: 100%;
+    width: 100vw;
     height: auto;
     display: block;
     object-fit: fill;
     z-index: 0;
 }
-
-#dungeon-entry {
+.dungeon {
     position: absolute;
-    top: 350px;
-    left: 350px;
     transform: translate(-50%, -50%);
     z-index: 1;
     padding: 8px;
     border: 0;
     background: transparent;
     cursor: pointer;
+}
+#dungeon-entry {
+    top: 25vw;
+    left: 23vw;
 }
 #dungeon-entry2 {
-    position: absolute;
-    top: 200px;
-    left: 600px;
-    transform: translate(-50%, -50%);
-    z-index: 1;
-    padding: 8px;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
+    top: 14.5vw;
+    left: 40.5vw;
 }
 #dungeon-entry3 {
-    position: absolute;
-    top: 625px;
-    left: 300px;
-    transform: translate(-50%, -50%);
-    z-index: 1;
-    padding: 8px;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
+    top: 44vw;
+    left: 23vw;;
 }
 
 #dungeon-entry:focus-visible,
