@@ -22,8 +22,8 @@ try {
     // Check whether the database already exists
     $checkDatabase = $conn->prepare(
         'SELECT SCHEMA_NAME
-         FROM INFORMATION_SCHEMA.SCHEMATA
-         WHERE SCHEMA_NAME = :dbname'
+        FROM INFORMATION_SCHEMA.SCHEMATA
+        WHERE SCHEMA_NAME = :dbname'
     );
     $checkDatabase->execute(['dbname' => $dbname]);
     $databaseExists = $checkDatabase->fetchColumn() !== false;

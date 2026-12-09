@@ -30,12 +30,12 @@ CREATE TABLE IF NOT EXISTS `progress` (
   KEY `character_ID` (`character_ID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-CREATE TABLE IF NOT EXISTS `dungion_progress` (
-  `dungion_progress_ID` int(9) NOT NULL AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS `dungeon_progress` (
+  `dungeon_progress_ID` int(9) NOT NULL AUTO_INCREMENT,
   `progress_ID` int(9) NOT NULL,
-  `dungion_name` varchar(15) NOT NULL,
+  `dungeon_name` varchar(15) NOT NULL,
   `level` tinyint(3) NOT NULL,
-  PRIMARY KEY (`dungion_progress_ID`),
+  PRIMARY KEY (`dungeon_progress_ID`),
   KEY `progress_ID` (`progress_ID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -46,6 +46,6 @@ ALTER TABLE `player_character`
 ALTER TABLE `progress`
   ADD CONSTRAINT `progress_ibfk_1` FOREIGN KEY (`character_ID`) REFERENCES `player_character` (`Character_ID`);
 
-ALTER TABLE `dungion_progress`
-  ADD CONSTRAINT `dungion_progress_ibfk_1` FOREIGN KEY (`progress_ID`) REFERENCES `progress` (`progress_ID`);
+ALTER TABLE `dungeon_progress`
+  ADD CONSTRAINT `dungeon_progress_ibfk_1` FOREIGN KEY (`progress_ID`) REFERENCES `progress` (`progress_ID`);
 COMMIT;
