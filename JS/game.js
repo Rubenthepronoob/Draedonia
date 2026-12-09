@@ -97,7 +97,6 @@
     let activeDungeon;
     let currentPuzzle = 0;
     let transitioning = false;
-
     function showPuzzle() {
         const puzzle = activeDungeon.puzzles[currentPuzzle];
         puzzleProgress.textContent = `Trial ${currentPuzzle + 1} of ${activeDungeon.puzzles.length}`;
@@ -161,6 +160,23 @@
         const message = document.createElement("p");
         message.className = "puzzle-question";
         message.textContent = "Well done, adventurer. You can return to the world whenever you are ready.";
+        document.getElementById("dungeon")?.classList.add("hide");
+        document.getElementById("dungeon1")?.classList.add("hide");
+        document.getElementById("dungeon2")?.classList.add("hide");
+        if (($(activeDungeon.name) == "The haunted vault") && (current_dungeon = 0)) {
+            current_dungeon = 1;
+            document.getElementById("dungeon-entry2")?.classList.remove("hide");
+        } else {
+            if (($(activeDungeon.name) == "The Crystal Sanctum") && (current_dungeon = 1)) {
+                current_dungeon = 2;
+                document.getElementById("dungeon-entry3")?.classList.remove("hide");
+            } else {
+                if (($(activeDungeon.name) == "The Ember Depths") && (current_dungeon = 2)) {
+                    current_dungeon = 3;
+                } else {
+                }
+            }
+        }
         puzzleArea.append(title, message);
         leaveDungeon.focus();
     }

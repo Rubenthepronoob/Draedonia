@@ -161,6 +161,9 @@ input {
   color: #b42318;
   font-weight: bold;
 }
+.hide {
+  display: none;
+}
 /* Account settings page */
 body.account-page {
   color-scheme: light;
