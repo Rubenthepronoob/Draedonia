@@ -36,5 +36,6 @@ session_start();
     </div>
     </button>
 </nav>
+<script src="../JS/prevention.js"></script>
 </body>
 </html>
