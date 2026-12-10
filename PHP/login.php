@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $user = $check_statement->fetch(PDO::FETCH_ASSOC);
 
     if ($user && password_verify($password, $user['password'])) {
-        $_SESSION['id'] = $user['id'];
+        $_SESSION['id'] = $user['user_ID'];
         $_SESSION['username'] = $user['username'];
         $_SESSION['login'] = true;
         header("Location: index.php");
@@ -26,11 +26,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = "username or password is incorrect";
     }
 }
+
 ?>
 
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -38,29 +40,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="../CSS/style.css">
     <title>Login</title>
 </head>
+
 <body>
-    <button onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.php'; }" type="button" id="navButton" class="backButton">Back</button>
-<div class="container">
-    <div class="box">
-        <h2>login</h2>
-        <?php if ($error): ?>
-            <div id="error-message" style="text-align: center; margin-bottom: 20px; padding: 10px; border-radius: 5px; background-color: #f8d7da; color: #721c24;">
-                <?php echo htmlspecialchars($error); ?>
-            </div>
-        <?php endif; ?>
-        <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
-            <label for="username">username:</label><br>
-            <input type="text" id="username" name="username" required><br><br>
+    <button
+        onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.php'; }"
+        type="button" id="navButton" class="backButton">Back</button>
+    <div class="container">
+        <div class="box">
+            <h2>login</h2>
+            <?php if ($error): ?>
+                <div id="error-message"
+                    style="text-align: center; margin-bottom: 20px; padding: 10px; border-radius: 5px; background-color: #f8d7da; color: #721c24;">
+                    <?php echo htmlspecialchars($error); ?>
+                </div>
+            <?php endif; ?>
+            <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
+                <label for="username">username:</label><br>
+                <input type="text" id="username" name="username" required><br><br>
 
-            <label for="password">password:</label><br>
-            <input type="password" id="password" name="password" required><br><br>
+                <label for="password">password:</label><br>
+                <input type="password" id="password" name="password" required><br><br>
 
-            <button class="registerbutton" type="submit">login</button>
-        </form>
-        <br>
-        <p>dont have an account? <a href="register.php">register</a></p>
-        <p>back to <a href="index.php">home</a></p>
+                <button class="registerbutton" type="submit">login</button>
+            </form>
+            <br>
+            <p>dont have an account? <a href="register.php">register</a></p>
+            <p>back to <a href="index.php">home</a></p>
+        </div>
     </div>
-</div>
 </body>
+
 </html>

@@ -6,7 +6,7 @@ function escapeHtml($value): string
 	return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-$user = $_SESSION['user'] ?? [];
+$user = $_SESSION['user_ID'] ?? [];
 $name = $user['name'] ?? $_SESSION['username'] ?? 'Guest';
 $email = $user['email'] ?? $_SESSION['email'] ?? '';
 $isSignedIn = $email !== '' || $name !== 'Guest';
@@ -17,6 +17,7 @@ if ($initials === '') {
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,6 +25,7 @@ if ($initials === '') {
 	<link rel="stylesheet" href="../CSS/style.css">
 	<title>My Account | Draedonia</title>
 </head>
+
 <body class="account-page">
 	<header class="topbar">
 		<a class="brand" href="index.php">Drae<span>donia</span></a>
@@ -57,6 +59,7 @@ if ($initials === '') {
 
 				<?php if ($isSignedIn): ?>
 					<div class="details">
+						<label for="" id="accountdetails" class="accountSection">ACCOUNT DETAILS</label>
 						<div class="detail-row">
 							<span class="detail-label">Name</span>
 							<span class="detail-value"><?= escapeHtml($name) ?></span>
@@ -69,6 +72,10 @@ if ($initials === '') {
 							<span class="detail-label">Password</span>
 							<span class="detail-value">••••••••</span>
 						</div>
+						<label for="" id="extra" class="accountSection">EXTRA</label>
+						<div class="detail-row" id="extra">
+							<a id="deleteAccount" href="delete_account.php">Delete account</a>
+						</div>
 					</div>
 				<?php else: ?>
 					<div class="notice">You are viewing this page as a guest. Sign in to see your account information.</div>
@@ -79,4 +86,5 @@ if ($initials === '') {
 	</main>
 	<footer>&copy; <?= date('Y') ?> Draedonia. All rights reserved.</footer>
 </body>
+
 </html>
