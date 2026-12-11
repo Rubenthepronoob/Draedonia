@@ -8,14 +8,23 @@
     const leaveDungeon = document.getElementById("leave-dungeon");
     const puzzleArea = document.getElementById("puzzle-area");
     const puzzleProgress = document.getElementById("puzzle-progress");
+    const dungeonCompletedProgress = document.getElementById("dungeon-completed-progress");
     const puzzleFeedback = document.getElementById("puzzle-feedback");
+    const gameWorld = document.getElementById("game-world");
 
-    if (!dungeonInterior || !dungeonTransition || !leaveDungeon || !puzzleArea) {
+    if (!dungeonInterior || !dungeonTransition || !leaveDungeon || !puzzleArea || !gameWorld) {
         return;
     }
 
+    const completionUrl = gameWorld.dataset.completionUrl;
+    const csrfToken = gameWorld.dataset.csrfToken;
+    const worldId = Number(gameWorld.dataset.worldId);
+    let highestUnlockedDungeon = Number(gameWorld.dataset.highestUnlockedDungeon);
+    let completedDungeonCount = Number(gameWorld.dataset.completedDungeonCount);
+
     const dungeons = [
         {
+            number: 1,
             entry: document.getElementById("dungeon-entry"),
             image: "../images/pixil-frame-0(1).png",
             label: "DUNGEON 1",
@@ -42,6 +51,7 @@
             ]
         },
         {
+            number: 2,
             entry: document.getElementById("dungeon-entry2"),
             image: "../images/pixil-frame-0(2).png",
             label: "DUNGEON 2",
@@ -68,6 +78,7 @@
             ]
         },
         {
+            number: 3,
             entry: document.getElementById("dungeon-entry3"),
             image: "../images/pixil-frame-0(4).png",
             label: "DUNGEON 3",
@@ -96,6 +107,7 @@
     ];
     let activeDungeon;
     let currentPuzzle = 0;
+    let answersGiven = [];
     let transitioning = false;
     function showPuzzle() {
         const puzzle = activeDungeon.puzzles[currentPuzzle];
@@ -123,6 +135,7 @@
                 }
 
                 puzzleFeedback.textContent = "Correct! The way forward is open.";
+                answersGiven[currentPuzzle] = answer;
                 const choices = answers.querySelectorAll("button");
                 for (let index = 0; index < choices.length; index += 1) {
                     choices[index].disabled = true;
@@ -151,7 +164,53 @@
         puzzleArea.querySelector("button").focus();
     }
 
-    function showCompletion() {
+    async function showCompletion() {
+        puzzleFeedback.textContent = "Saving your progress...";
+        const completeButton = document.createElement("button");
+        completeButton.className = "continue-button";
+        completeButton.type = "button";
+        completeButton.textContent = "Retry saving progress";
+
+        try {
+            const response = await fetch(completionUrl, {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRF-Token": csrfToken
+                },
+                body: JSON.stringify({
+                    dungeon: activeDungeon.number,
+                    worldId,
+                    answers: answersGiven
+                })
+            });
+            const result = await response.json();
+            if (!response.ok) {
+                throw new Error(result.error || "Unable to save dungeon progress.");
+            }
+
+            highestUnlockedDungeon = result.highestUnlockedDungeon;
+            completedDungeonCount = result.completedDungeonCount;
+            if (dungeonCompletedProgress) {
+                dungeonCompletedProgress.textContent =
+                    `Dungeons completed: ${completedDungeonCount} of ${dungeons.length}`;
+            }
+            dungeons.forEach((dungeon) => {
+                if (dungeon.entry) {
+                    dungeon.entry.hidden = dungeon.number > highestUnlockedDungeon;
+                }
+            });
+        } catch (error) {
+            puzzleFeedback.textContent = error instanceof Error
+                ? `${error.message} Your completion is not saved yet.`
+                : "Unable to save dungeon progress. Your completion is not saved yet.";
+            puzzleArea.replaceChildren(completeButton);
+            completeButton.addEventListener("click", showCompletion);
+            completeButton.focus();
+            return;
+        }
+
         puzzleProgress.textContent = "All trials complete";
         puzzleFeedback.textContent = `You solved every trial and uncovered the treasure in ${activeDungeon.name}!`;
         puzzleArea.replaceChildren();
@@ -159,24 +218,9 @@
         title.textContent = `${activeDungeon.name} is yours`;
         const message = document.createElement("p");
         message.className = "puzzle-question";
-        message.textContent = "Well done, adventurer. You can return to the world whenever you are ready.";
-        document.getElementById("dungeon")?.classList.add("hide");
-        document.getElementById("dungeon1")?.classList.add("hide");
-        document.getElementById("dungeon2")?.classList.add("hide");
-        if (($(activeDungeon.name) == "The haunted vault") && (current_dungeon = 0)) {
-            current_dungeon = 1;
-            document.getElementById("dungeon-entry2")?.classList.remove("hide");
-        } else {
-            if (($(activeDungeon.name) == "The Crystal Sanctum") && (current_dungeon = 1)) {
-                current_dungeon = 2;
-                document.getElementById("dungeon-entry3")?.classList.remove("hide");
-            } else {
-                if (($(activeDungeon.name) == "The Ember Depths") && (current_dungeon = 2)) {
-                    current_dungeon = 3;
-                } else {
-                }
-            }
-        }
+        message.textContent = activeDungeon.number < dungeons.length
+            ? `Well done, adventurer. Dungeon ${activeDungeon.number + 1} is now unlocked. Your progress is saved.`
+            : "Well done, adventurer. All dungeons are complete, and your progress is saved.";
         puzzleArea.append(title, message);
         leaveDungeon.focus();
     }
@@ -189,6 +233,7 @@
         transitioning = true;
         activeDungeon = dungeon;
         currentPuzzle = 0;
+        answersGiven = [];
         if (backButton) {
             backButton.hidden = true;
         }

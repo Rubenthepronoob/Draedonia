@@ -367,6 +367,41 @@ body.account-page {
   font-size: 14px;
 }
 
+.account-page .notice.error {
+  border-color: #f0c4c4;
+  background: #fff4f4;
+  color: #8d2929;
+}
+
+.account-page .notice.success {
+  margin-bottom: 18px;
+}
+
+.account-page .world-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.account-page .world-list li {
+  display: grid;
+  gap: 5px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.account-page .world-list span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.account-page .new-world-form {
+  margin: 18px 0 24px;
+}
+
 .account-page .button {
   display: inline-block;
   margin-top: 22px;

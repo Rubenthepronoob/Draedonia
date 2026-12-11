@@ -32,11 +32,28 @@ CREATE TABLE IF NOT EXISTS `progress` (
 
 CREATE TABLE IF NOT EXISTS `dungeon_progress` (
   `dungeon_progress_ID` int(9) NOT NULL AUTO_INCREMENT,
-  `progress_ID` int(9) NOT NULL,
-  `dungeon_name` varchar(15) NOT NULL,
-  `level` tinyint(3) NOT NULL,
+  `progress_ID` int(9) DEFAULT NULL,
+  `world_ID` int(9) DEFAULT NULL,
+  `dungeon_name` varchar(40) NOT NULL,
+  `level` tinyint(3) unsigned NOT NULL,
+  `highest_unlocked_dungeon` tinyint(3) unsigned NOT NULL DEFAULT 1,
   PRIMARY KEY (`dungeon_progress_ID`),
-  KEY `progress_ID` (`progress_ID`)
+  UNIQUE KEY `dungeon_progress_world_name` (`world_ID`, `dungeon_name`),
+  KEY `progress_ID` (`progress_ID`),
+  KEY `dungeon_progress_world_ID` (`world_ID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS `player_worlds` (
+  `world_ID` int(9) NOT NULL AUTO_INCREMENT,
+  `user_ID` int(9) NOT NULL,
+  `world_name` varchar(40) NOT NULL,
+  `is_active` tinyint(1) NOT NULL DEFAULT 0,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`world_ID`),
+  UNIQUE KEY `player_worlds_user_name` (`user_ID`, `world_name`),
+  KEY `player_worlds_user_active` (`user_ID`, `is_active`),
+  CONSTRAINT `player_worlds_ibfk_1`
+    FOREIGN KEY (`user_ID`) REFERENCES `accounts` (`user_ID`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 
@@ -48,4 +65,8 @@ ALTER TABLE `progress`
 
 ALTER TABLE `dungeon_progress`
   ADD CONSTRAINT `dungeon_progress_ibfk_1` FOREIGN KEY (`progress_ID`) REFERENCES `progress` (`progress_ID`);
+
+ALTER TABLE `dungeon_progress`
+  ADD CONSTRAINT `dungeon_progress_world_ibfk_1` FOREIGN KEY (`world_ID`) REFERENCES `player_worlds` (`world_ID`) ON DELETE CASCADE;
+
 COMMIT;
