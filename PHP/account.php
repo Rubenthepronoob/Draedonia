@@ -1,11 +1,9 @@
 <?php
 session_start();
-
 function escapeHtml($value): string
 {
 	return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
-
 $user = $_SESSION['user_ID'] ?? [];
 $name = $user['name'] ?? $_SESSION['username'] ?? 'Guest';
 $email = $user['email'] ?? $_SESSION['email'] ?? '';
@@ -14,6 +12,8 @@ $initials = strtoupper(substr(trim($name), 0, 1));
 if ($initials === '') {
 	$initials = 'A';
 }
+;
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -56,25 +56,35 @@ if ($initials === '') {
 			<section class="card content" aria-labelledby="profile-title">
 				<h2 class="section-title" id="profile-title">Profile overview</h2>
 				<p class="section-copy">Your personal account information.</p>
-
 				<?php if ($isSignedIn): ?>
 					<div class="details">
+
 						<label for="" id="accountdetails" class="accountSection">ACCOUNT DETAILS</label>
 						<div class="detail-row">
 							<span class="detail-label">Name</span>
 							<span class="detail-value"><?= escapeHtml($name) ?></span>
 						</div>
+
 						<div class="detail-row">
 							<span class="detail-label">Email address</span>
 							<span class="detail-value"><?= escapeHtml($email !== '' ? $email : 'Not provided') ?></span>
 						</div>
+
 						<div class="detail-row" id="security">
-							<span class="detail-label">Password</span>
-							<span class="detail-value">••••••••</span>
+							<span class="detail-label password">Password</span>
+							<span>
+								<span id="Password" class="detail-value">•••••••• </span>
+								<a id="changePassword" href="changePassword.php">
+									<button class="changePassword">Change Password</button>
+								</a>
+							</span>
 						</div>
+
 						<label for="" id="extra" class="accountSection">EXTRA</label>
 						<div class="detail-row" id="extra">
-							<a id="deleteAccount" href="delete_account.php">Delete account</a>
+							<a id="deleteAccount" href="delete_account.php">
+								<button class="button" id="deleteAccountButton">Delete account</button>
+							</a>
 						</div>
 					</div>
 				<?php else: ?>

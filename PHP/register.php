@@ -19,11 +19,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $hashed_password = password_hash($password, PASSWORD_DEFAULT);
         $insert_sql = "INSERT INTO accounts (username, password, email) VALUES (:username, :password, :email)";
         $insert_result = $conn->prepare($insert_sql);
-        if ($insert_result->execute([
-            ':username' => $username,
-            ':password' => $hashed_password,
-            ':email' => $email,
-        ])) {
+        if (
+            $insert_result->execute([
+                ':username' => $username,
+                ':password' => $hashed_password,
+                ':email' => $email,
+            ])
+        ) {
             $message = "User successfully registered.";
             $message_type = "success";
         } else {
@@ -36,6 +38,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <!DOCTYPE html>
 <html lang="nl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -43,32 +46,37 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <link rel="stylesheet" href="../CSS/style.css">
     <title>Registration</title>
 </head>
+
 <body>
-    <button onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.php'; }" type="button" id="navButton" class="backButton">Back</button>
-<div class="container">
-    <div class="box">
-        <h2>Register</h2>
-        <?php if ($message): ?>
-            <div id="message" style="text-align: center; margin-bottom: 20px; padding: 10px; border-radius: 5px; <?php echo ($message_type === 'error') ? 'background-color: #f8d7da; color: #721c24;' : 'background-color: #d4edda; color: #155724;'; ?>">
-                <?php echo htmlspecialchars($message); ?>
-            </div>
-        <?php endif; ?>
-        <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
-            <label for="username">username:</label><br>
-            <input type="text" id="username" name="username" required><br><br>
+    <button
+        onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.php'; }"
+        type="button" id="navButton" class="backButton">Back</button>
+    <div class="container">
+        <div class="box">
+            <h2>Register</h2>
+            <?php if ($message): ?>
+                <div id="message"
+                    style="text-align: center; margin-bottom: 20px; padding: 10px; border-radius: 5px; <?php echo ($message_type === 'error') ? 'background-color: #f8d7da; color: #721c24;' : 'background-color: #d4edda; color: #155724;'; ?>">
+                    <?php echo htmlspecialchars($message); ?>
+                </div>
+            <?php endif; ?>
+            <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
+                <label for="username">username:</label><br>
+                <input type="text" id="username" name="username" required><br><br>
 
-            <label for="email">E-mail:</label><br>
-            <input type="email" id="email" name="email" required><br><br>
+                <label for="email">E-mail:</label><br>
+                <input type="email" id="email" name="email" required><br><br>
 
-            <label for="password">password:</label><br>
-            <input type="password" id="password" name="password" required><br><br>
+                <label for="password">password:</label><br>
+                <input type="password" id="password" name="password" required><br><br>
 
-            <button class="registerbutton" type="submit">Register</button>
-        </form>
-        <br>
-        <p>already have an account? <a href="login.php">login</a></p>
-        <p>back to <a href="index.php">home</a></p>
+                <button class="confirmButton" type="submit">Register</button>
+            </form>
+            <br>
+            <p>already have an account? <a href="login.php">login</a></p>
+            <p>back to <a href="index.php">home</a></p>
+        </div>
     </div>
-</div>
 </body>
+
 </html>

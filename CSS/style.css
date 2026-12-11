@@ -128,7 +128,23 @@ input {
   margin-bottom: 12px;
   box-sizing: border-box;
 }
-
+.backButton {
+  position: absolute;
+  background: white;
+  border: 1px solid rgb(0, 0, 0);
+  margin: 1% 7%;
+  padding: 5px 15px;
+  cursor: pointer;
+  border-radius: 1em;
+}
+.changePassword {
+  background: white;
+  border: 1px solid rgb(0, 0, 0);
+  margin: 0 10px;
+  padding: 5px 15px;
+  cursor: pointer;
+  border-radius: 1em;
+}
 .navbuttons {
   background: black;
   border: none;
@@ -155,6 +171,13 @@ input {
   margin-left: 10px;
 }
 
+.confirmButton {
+  background: rgb(255, 255, 255);
+  padding: 5px 20px;
+  cursor: pointer;
+  border-radius: 5px;
+  border: 1px solid rgb(0, 0, 0);
+}
 /* Feedback and account state */
 .logout {
   text-decoration: none;
@@ -165,6 +188,20 @@ input {
   display: none;
 }
 /* Account settings page */
+.detail-label.password {
+  padding: 18px 0;
+}
+.account-page #Password {
+  border-right: 1px solid var(--line);
+  padding: 18px 20px;
+  height: 100%;
+  display: inline-block;
+}
+
+.account-page #security {
+  padding: 0 !important;
+}
+
 body.account-page {
   color-scheme: light;
   color: var(--ink);
@@ -339,6 +376,12 @@ body.account-page {
   color: #fff;
   font-size: 14px;
   font-weight: 700;
+}
+
+.account-page .button {
+  background: rgb(240, 45, 45);
+  color: black;
+  border: none;
 }
 
 .account-page .button:hover {
