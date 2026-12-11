@@ -209,6 +209,12 @@ html::-webkit-scrollbar {
     font: 0.95rem/1.4 Arial, sans-serif;
 }
 
+.dungeon-completed-progress {
+    margin: 6px 0 0;
+    color: #e5bd75;
+    font: 700 0.95rem/1.4 Arial, sans-serif;
+}
+
 .return-button,
 .answer-button,
 .continue-button {

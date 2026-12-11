@@ -3,6 +3,7 @@
 require "config.php";
 session_start();
 $error = '';
+$redirectToGame = ($_POST['redirect'] ?? $_GET['redirect'] ?? '') === 'game.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = $_POST['username'] ?? '';
@@ -20,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['id'] = $user['user_ID'];
         $_SESSION['username'] = $user['username'];
         $_SESSION['login'] = true;
-        header("Location: index.php");
+        header('Location: ' . ($redirectToGame ? 'game.php' : 'index.php'));
         exit;
     } else {
         $error = "username or password is incorrect";
@@ -55,6 +56,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
             <?php endif; ?>
             <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
+                <?php if ($redirectToGame): ?>
+                    <input type="hidden" name="redirect" value="game.php">
+                <?php endif; ?>
                 <label for="username">username:</label><br>
                 <input type="text" id="username" name="username" required><br><br>
 
