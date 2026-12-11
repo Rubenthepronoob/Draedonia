@@ -54,16 +54,6 @@ try {
 
     // Keep existing databases up to date as well as newly-created databases.
     $conn->exec(
-        'CREATE TABLE IF NOT EXISTS `player_dungeon_progress` (
-            `user_ID` int(9) NOT NULL,
-            `highest_unlocked_dungeon` tinyint(3) unsigned NOT NULL DEFAULT 1,
-            PRIMARY KEY (`user_ID`),
-            CONSTRAINT `player_dungeon_progress_ibfk_1`
-                FOREIGN KEY (`user_ID`) REFERENCES `accounts` (`user_ID`) ON DELETE CASCADE
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci'
-    );
-
-    $conn->exec(
         'CREATE TABLE IF NOT EXISTS `player_worlds` (
             `world_ID` int(9) NOT NULL AUTO_INCREMENT,
             `user_ID` int(9) NOT NULL,
@@ -237,17 +227,37 @@ try {
          )'
     );
 
-    $conn->exec(
-        'INSERT IGNORE INTO player_worlds (user_ID, world_name, highest_unlocked_dungeon, is_active)
-         SELECT accounts.user_ID, \'World 1\',
-                COALESCE(player_dungeon_progress.highest_unlocked_dungeon, 1), 1
-         FROM accounts
-         LEFT JOIN player_dungeon_progress
-            ON player_dungeon_progress.user_ID = accounts.user_ID
-         LEFT JOIN player_worlds AS existing_world
-            ON existing_world.user_ID = accounts.user_ID
-         WHERE existing_world.world_ID IS NULL'
+    $legacyProgressTable = $conn->prepare(
+        'SELECT TABLE_NAME
+         FROM INFORMATION_SCHEMA.TABLES
+         WHERE TABLE_SCHEMA = :dbname AND TABLE_NAME = :table_name'
     );
+    $legacyProgressTable->execute([
+        'dbname' => $dbname,
+        'table_name' => 'player_dungeon_progress',
+    ]);
+    if ($legacyProgressTable->fetchColumn() !== false) {
+        $conn->exec(
+            'INSERT IGNORE INTO player_worlds (user_ID, world_name, highest_unlocked_dungeon, is_active)
+             SELECT accounts.user_ID, \'World 1\',
+                    COALESCE(player_dungeon_progress.highest_unlocked_dungeon, 1), 1
+             FROM accounts
+             LEFT JOIN player_dungeon_progress
+                ON player_dungeon_progress.user_ID = accounts.user_ID
+             LEFT JOIN player_worlds AS existing_world
+                ON existing_world.user_ID = accounts.user_ID
+             WHERE existing_world.world_ID IS NULL'
+        );
+    } else {
+        $conn->exec(
+            'INSERT IGNORE INTO player_worlds (user_ID, world_name, highest_unlocked_dungeon, is_active)
+             SELECT accounts.user_ID, \'World 1\', 1, 1
+             FROM accounts
+             LEFT JOIN player_worlds AS existing_world
+                ON existing_world.user_ID = accounts.user_ID
+             WHERE existing_world.world_ID IS NULL'
+        );
+    }
 
     if ($addedDungeonWorldColumn) {
         $conn->exec(
